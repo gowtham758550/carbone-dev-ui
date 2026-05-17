@@ -1,0 +1,23 @@
+{
+  "name": "carbone-dev-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carbone template playground — local dev server and Cloudflare Pages deploy",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "dev:pages": "wrangler pages dev public",
+    "start": "tsx server.ts",
+    "deploy:pages": "wrangler pages deploy public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.92.0"
+  }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carbone test UI</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header>
+    <h1>Carbone test UI</h1>
+    <p class="subtitle">Unofficial playground — proxies api.carbone.io (BYO API key)</p>
+  </header>
+
+  <section class="panel config">
+    <h2>Configuration</h2>
+    <div class="field">
+      <label for="apiKey">API key</label>
+      <input type="password" id="apiKey" placeholder="Bearer token from account.carbone.io" autocomplete="off" />
+    </div>
+    <div class="row">
+      <button type="button" id="saveKey">Save key</button>
+      <button type="button" id="loadTemplates" class="primary">Load templates</button>
+    </div>
+    <div class="field">
+      <label for="templateSelect">Template</label>
+      <select id="templateSelect">
+        <option value="">— load templates or paste ID below —</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="templateId">Template / version ID</label>
+      <input type="text" id="templateId" placeholder="Used for template-based generation" />
+    </div>
+    <p id="templateStatus" class="status" aria-live="polite"></p>
+  </section>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>HTML → document</h2>
+      <p class="hint">Inline HTML via <code>POST /render/template</code> (no Studio template).</p>
+      <div class="field">
+        <label for="htmlInput">HTML</label>
+        <textarea id="htmlInput" rows="8"></textarea>
+      </div>
+      <div class="row">
+        <label for="htmlFormat">Output</label>
+        <select id="htmlFormat">
+          <option value="pdf">PDF</option>
+          <option value="docx">DOCX</option>
+          <option value="html">HTML</option>
+        </select>
+        <button type="button" id="htmlRender" class="primary">Generate</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Template + JSON → document</h2>
+      <p class="hint">Studio template via <code>POST /render/{templateId}</code>.</p>
+      <div class="field">
+        <label for="jsonData">JSON data</label>
+        <textarea id="jsonData" rows="8">{
+  "title": "Test report",
+  "reportDate": "2026-05-17",
+  "content": "Body text here."
+}</textarea>
+      </div>
+      <div class="row">
+        <label for="tplFormat">Output</label>
+        <select id="tplFormat">
+          <option value="pdf">PDF</option>
+          <option value="docx">DOCX</option>
+          <option value="xlsx">XLSX</option>
+          <option value="pptx">PPTX</option>
+          <option value="csv">CSV</option>
+        </select>
+        <button type="button" id="tplRender" class="primary">Generate</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>File → convert</h2>
+      <p class="hint">Upload source file as base64 template + <code>convertTo</code>.</p>
+      <div class="field">
+        <label for="fileInput">Source file</label>
+        <input type="file" id="fileInput" />
+      </div>
+      <div class="row">
+        <label for="fileFormat">Output</label>
+        <select id="fileFormat">
+          <option value="pdf">PDF</option>
+          <option value="docx">DOCX</option>
+          <option value="xlsx">XLSX</option>
+          <option value="png">PNG</option>
+          <option value="csv">CSV</option>
+        </select>
+        <button type="button" id="fileRender" class="primary">Convert</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel log-panel">
+    <h2>Result</h2>
+    <pre id="log" aria-live="polite"></pre>
+    <a id="download" class="download hidden" download>Download file</a>
+  </section>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
